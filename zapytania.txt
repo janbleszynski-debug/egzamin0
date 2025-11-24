@@ -1,0 +1,14 @@
+SELECT imie, nazwisko, klasa FROM uczniowie WHERE klasa LIKE "2B";
+
+SELECT COUNT(id_alergii) AS 'uczniowie_z_alergia' FROM uczniowie WHERE id_alergii IS NOT NULL
+UNION
+SELECT COUNT(id_ucznia) AS 'uczniowie_bez_alergii' FROM uczniowie WHERE id_alergii IS NULL
+^ Do poprawy
+
+SELECT DISTINCT(uczniowie.imie), uczniowie.nazwisko, uczniowie.klasa FROM zamowienia 
+INNER JOIN uczniowie ON uczniowie.id_ucznia = zamowienia.id_ucznia 
+WHERE id_posilku = 1;
+
+SELECT typy_posilkow.nazwa, COUNT(posilki.id_typu) FROM posilki
+INNER JOIN typy_posilkow ON posilki.id_typu = typy_posilkow.id_typu
+GROUP BY posilki.id_typu;
